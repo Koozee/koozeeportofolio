@@ -5,6 +5,7 @@
 :root:has(.no-doc-scroll) {
     overflow:hidden;
 }
+
 @font-face {
     font-family: 'hackbotFont';
     src: url('/src/assets/font/HackbotFreeTrial.ttf') format('truetype');
@@ -24,6 +25,7 @@
         border-color: transparent transparent transparent #f97316;
     }
 }
+
 @keyframes borderRotateBlue {
     0%, 100% {
         border-color: #0ea5e9 transparent transparent transparent;
@@ -38,6 +40,7 @@
         border-color: transparent transparent transparent #0ea5e9;
     }
 }
+
 @keyframes borderRotateYellow {
     0%, 100% {
         border-color: yellow transparent transparent transparent;
@@ -52,6 +55,22 @@
         border-color: transparent transparent transparent yellow;
     }
 }
+
+@keyframes borderRotateGreen {
+    0%, 100% {
+        border-color: lime transparent transparent transparent;
+    }
+    25% {
+        border-color: transparent lime transparent transparent;
+    }
+    50% {
+        border-color: transparent transparent lime transparent;
+    }
+    75% {
+        border-color: transparent transparent transparent lime;
+    }
+}
+
 @keyframes borderRotatePurple {
     0%, 100% {
         border-color: #a855f7 transparent transparent transparent;
@@ -66,6 +85,7 @@
         border-color: transparent transparent transparent #a855f7;
     }
 }
+
 @keyframes rotateStar {
     from {
         transform: rotate(0deg);
@@ -80,21 +100,31 @@
     border-style: solid;
     animation: borderRotateOrange 1.9s linear infinite;
 }
+
+.animate-border-green {
+    border-width: 4px;
+    border-style: solid;
+    animation: borderRotateGreen 1.9s linear infinite;
+}
+
 .animate-border-blue {
     border-width: 4px;
     border-style: solid;
     animation: borderRotateBlue 1.9s linear infinite;
 }
+
 .animate-border-yellow {
     border-width: 4px;
     border-style: solid;
     animation: borderRotateYellow 1.9s linear infinite;
 }
+
 .animate-border-purple {
     border-width: 4px;
     border-style: solid;
     animation: borderRotatePurple 1.9s linear infinite;
 }
+
 .animate-rotate-star {
     animation: rotateStar 3s linear infinite;
 }

@@ -22,9 +22,9 @@ export default function Projects() {
     {
       imgproject: image.project3,
       techs: [image.htmllogo, image.tailwindlogo, image.jslogo],
-      projectname: "IslamSphere",
+      projectname: "Beli Ga'Ya (Gaya Baru Tanpa Baru)",
       projectdesc:
-        "This is an Islamic-themed landing page, this website is a place for online guidance on Islamic teachings.",
+        "Beli Ga'Ya is an eco-friendly fashion platform that invites users to swap clothes, buy and sell sustainable fashion, take part in eco-lifestyle challenges, and share inspiration, so that every style choice also contributes to the earth.",
     },
     {
       imgproject: image.project4,
@@ -39,6 +39,13 @@ export default function Projects() {
       projectname: "Pasar Malangan",
       projectdesc:
         "MERN stack based web app that supports UMKM in Malang by managing and connecting their products to external marketplaces such as Shopee and Tokopedia without a payment gateway feature. Built on AWS infrastructure and designed to provide a scalable and efficient experience for users.",
+    },
+    {
+      imgproject: image.project6,
+      techs: [image.adonislogo, image.reactlogo, image.nodejslogo],
+      projectname: "Dashboard Ekraf Sultra",
+      projectdesc:
+        "Dashboard Ekraf is a digital platform for creative economy actors in Southeast Sulawesi. Its main objective is to empower creative economy actors by providing digital tools to effectively monitor and analyze the performance of their businesses. The data collected automatically helps them make better strategic decisions. This project was developed as part of a professional internship program organized by the Social Economy Accelerator Lab (SEAL) and Profile Image Studio (PIS).",
     },
   ];
 

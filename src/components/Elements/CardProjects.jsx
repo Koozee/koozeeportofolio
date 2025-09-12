@@ -1,5 +1,3 @@
-import image from "/src/image";
-
 export default function CardProjects(props) {
     const { imgproject, techs, projectname, projectdesc } = props;
 
@@ -13,22 +11,19 @@ export default function CardProjects(props) {
                 />
             </div>
             <div className="flex flex-col h-[calc(100%-56.25%)]"> {/* 56.25% adalah aspect ratio 16:9 */}
-                <div className="flex justify-between dark:bg-slate-100/80 dark:shadow-inner dark:shadow-slate-200">
-                    <div className="flex gap-3 p-3">
-                        <img className="w-9 h-9" src={image.logogithub} alt="GitHub Logo" />
-                    </div>
-                    <div className="flex gap-3 p-3">
+                <div className="dark:bg-slate-100/80 dark:shadow-inner dark:shadow-slate-200">
+                    <div className="flex justify-center gap-3 p-3">
                         {/* Looping melalui array techs dan render setiap gambar */}
                         {techs && techs.map((tech, index) => (
                             <img key={index} className="w-9 h-9" src={tech} alt={`tech-${index}`} />
                         ))}
                     </div>
                 </div>
-                <div className="flex-1 flex flex-col p-5">
-                    <p className="text-center text-gray-950 dark:text-slate-50 font-bold text-2xl mb-3">
+                <div className="flex flex-col p-5">
+                    <p className="text-center text-gray-950 dark:text-slate-50 font-bold text-xl mb-3">
                         {projectname}
                     </p>
-                    <p className="text-center text-gray-950 dark:text-slate-50 flex-1">
+                    <p className="text-center text-gray-950 dark:text-slate-50">
                         {projectdesc}
                     </p>
                 </div>

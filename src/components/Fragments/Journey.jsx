@@ -31,7 +31,33 @@ export default function Journey() {
           <div className="relative h-full bg-yellow-500 w-[2px] mx-10"></div>
         </div>
 
-        <div className="flex flex-col gap-20">
+        <section className="flex flex-col gap-20">
+          <div className="flex flex-col lg:flex-row-reverse relative">
+            <motion.div
+              className="w-full md:w-1/2 py-5 lg:pl-16"
+              initial={{ x: -100, opacity: 0 }}
+              whileInView={{ x: 0, opacity: 1 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.8, ease: "easeOut" }}
+            >
+              <motion.img
+                className="rounded-2xl"
+                src={image.journey6}
+                alt="j6"
+              />
+            </motion.div>
+            <SeparatorStar />
+            <JourneyText
+              isEven={true}
+              rankcolor={"text-slate-700 dark:text-slate-400"}
+              journeyname={"Intership at SEAL as a Frontend Developer"}
+              journeydesc={
+                "For five months, I gained valuable experience as a Frontend Developer Intern at SEAL and PIS. My team and I collaborated on the development of the Dashboard Ekraf Sultra project's. My role included translating designs from Figma into code (slicing) and collaborating with the team to integrate APIs. This collaboration ensured that the final product not only functioned well but also had an attractive and user-friendly interface."
+              }
+              journeytime={"February 2025 – June 2025"}
+            />
+          </div>
+
           <div className="flex flex-col lg:flex-row">
             <motion.div
               className="w-full md:w-1/2 py-5 lg:pr-16"
@@ -161,7 +187,7 @@ export default function Journey() {
               journeytime={"August 2023"}
             />
           </div>
-        </div>
+        </section>
       </div>
     </motion.section>
   );

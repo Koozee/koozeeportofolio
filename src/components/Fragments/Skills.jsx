@@ -47,10 +47,10 @@ export default function Skills() {
                     { skills: image.htmllogo, variantborder: "ring-orange-300 shadow-orange-500/80 animate-border-orange" },
                     { skills: image.csslogo, variantborder: "ring-blue-300 shadow-lg shadow-blue-500/80 animate-border-blue" },
                     { skills: image.jslogo, variantborder: "ring-yellow-300 shadow-lg shadow-yellow-500/80 animate-border-yellow" },
-                    { skills: image.javalogo, variantborder: "ring-blue-300 shadow-lg shadow-blue-500/80 animate-border-blue" },
                     { skills: image.tailwindlogo, variantborder: "ring-blue-300 shadow-lg shadow-blue-500/80 animate-border-blue" },
                     { skills: image.bootstraplogo, variantborder: "ring-purple-300 shadow-lg shadow-purple-500/80 animate-border-purple" },
                     { skills: image.reactlogo, variantborder: "ring-blue-300 shadow-lg shadow-blue-500/80 animate-border-blue" },
+                    { skills: image.vuelogo, variantborder: "ring-green-300 shadow-lg shadow-green-500/80 animate-border-green" },
                     { skills: image.laravellogo, variantborder: "ring-orange-300 shadow-orange-500/80 animate-border-orange" }
                 ].map((item, i) => (
                     <motion.div
