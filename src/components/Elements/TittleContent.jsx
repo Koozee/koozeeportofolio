@@ -10,26 +10,21 @@ export default function TittleContent(props) {
       transition={{ duration: 0.8, ease: "easeOut" }}
     >
       <div className="flex justify-between">
-        <div className="relative">
-          <motion.h3
-            className={`absolute z-10 w-max text-3xl xl:text-5xl font-bold ${props.variant} dark:text-sky-300`}
-            initial={{ x: -100, opacity: 0 }}
-            whileInView={{ x: 0, opacity: 1 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.8, delay: 0.2, ease: "easeOut" }}
+        <motion.div
+          className="inline-block border-4 border-black dark:border-white
+                     bg-white dark:bg-slate-800 shadow-neo-lg
+                     px-6 py-3 -rotate-2"
+          initial={{ x: -100, opacity: 0 }}
+          whileInView={{ x: 0, opacity: 1 }}
+          viewport={{ once: true }}
+          transition={{ duration: 0.8, delay: 0.2, ease: "easeOut" }}
+        >
+          <h3
+            className={`text-3xl xl:text-5xl font-black font-mono ${props.variant} dark:text-sky-300`}
           >
             {props.tittletext}
-          </motion.h3>
-          <motion.div
-            className="z-0 w-full h-[150%] xl:h-[200%] text-transparent top-0 transform -translate-x-2 translate-y-2 -rotate-6 rounded-lg bg-gradient-to-r from-[#5fbdff]/50 to-[#e5f4ff]/50 dark:from-blue-600/50 dark:to-blue-400/50 select-none"
-            initial={{ scale: 0, opacity: 0 }}
-            whileInView={{ scale: 1, opacity: 1, rotate: -10 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.8, delay: 0.4, ease: "easeOut" }}
-          >
-            -----------------------------------------------
-          </motion.div>
-        </div>
+          </h3>
+        </motion.div>
         <div></div>
       </div>
     </motion.div>

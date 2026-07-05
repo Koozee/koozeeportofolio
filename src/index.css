@@ -1,6 +1,50 @@
+@import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&display=swap');
+
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
+
+/* ===== Neobrutalism Design System: Custom Properties ===== */
+:root {
+    --neo-yellow: #FFDE4D;
+    --neo-green: #22C55E;
+    --neo-coral: #FF6B6B;
+    --neo-purple: #A855F7;
+    --neo-white: #FFFFFF;
+    --neo-black: #000000;
+}
+
+/* ===== Neobrutalism Reusable Component Classes ===== */
+@layer components {
+    /* Base card with thick border and hard shadow */
+    .neo-card {
+        @apply border-4 border-black bg-white;
+        box-shadow: 4px 4px 0px 0px rgba(0, 0, 0, 1);
+    }
+
+    /* Tactile button: press-in effect on click */
+    .neo-btn {
+        @apply border-2 border-black font-bold
+               transition-all duration-150 cursor-pointer
+               hover:-translate-x-1 hover:-translate-y-1
+               active:translate-x-0 active:translate-y-0 active:shadow-none;
+        box-shadow: 4px 4px 0px 0px rgba(0, 0, 0, 1);
+    }
+    .neo-btn:hover {
+        box-shadow: 6px 6px 0px 0px rgba(0, 0, 0, 1);
+    }
+
+    /* Small badge/tag for tech stack labels */
+    .neo-badge {
+        @apply border-2 border-black bg-white text-xs font-mono font-bold px-2 py-0.5;
+    }
+
+    /* Input with hard border, no rounded corners, bold focus */
+    .neo-input {
+        @apply border-2 border-black rounded-none bg-white px-3 py-2
+               focus:bg-yellow-50 focus:outline-none;
+    }
+}
 
 :root:has(.no-doc-scroll) {
     overflow:hidden;
@@ -129,18 +173,13 @@
     animation: rotateStar 3s linear infinite;
 }
 
-/* From Uiverse.io by Creatlydev */ 
+/* Neobrutalism Dark Mode Toggle */
 .toggle {
-    background-color: #7dd4fc;
-    width: 56px;
-    height: 56px;
-    border-radius: 50%;
     display: grid;
     place-items: center;
     cursor: pointer;
-    box-shadow: 0 0 50px 20px rgba(0, 0, 0, .1);
     line-height: 1;
-    transition: background-color 500ms; /* Tambahkan transisi untuk smooth effect */
+    transition: background-color 300ms;
 }
 
 .input {

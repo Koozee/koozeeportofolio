@@ -73,6 +73,15 @@ export default function Header() {
     }
   };
 
+  // Neobrutalism color palette for nav items
+  const navColors = [
+    "bg-[#FFDE4D]",    // Yellow
+    "bg-[#A855F7] text-white", // Purple
+    "bg-[#22C55E]",    // Green
+    "bg-[#FF6B6B]",    // Coral
+    "bg-white",        // White
+  ];
+
   return (
     <motion.header
       initial={{ y: -100, opacity: 0 }}
@@ -80,6 +89,8 @@ export default function Header() {
       transition={{ duration: 0.5 }}
       className={`fixed transition-all duration-500 ease-in-out 
             py-3 lg:py-4 px-4 md:px-10 lg:px-24 w-full h-max z-50
+            bg-[#FFDE4D] dark:bg-slate-900
+            border-b-4 border-black dark:border-white
             ${
               showNavbar
                 ? "transform translate-y-0"
@@ -90,20 +101,27 @@ export default function Header() {
         <div className="flex items-center gap-4">
           <button
             onClick={toogleNavbar}
-            className="md:hidden transition-all duration-300 
-                            bg-white/70 dark:bg-slate-800/70 backdrop-blur-md
-                            hover:bg-gray-100 dark:hover:bg-slate-700 
-                            p-2.5 rounded-full shadow-lg
-                            hover:scale-110 active:scale-95
+            className="md:hidden
+                            border-2 border-black dark:border-white
+                            bg-white dark:bg-slate-800
+                            p-2.5 shadow-neo-sm
+                            transition-all duration-150 cursor-pointer
+                            hover:-translate-x-0.5 hover:-translate-y-0.5 hover:shadow-neo
+                            active:translate-x-0 active:translate-y-0 active:shadow-none
                             relative z-50"
           >
             <Menu
               size={24}
-              className="text-gray-700 dark:text-gray-200
-                                transition-transform duration-300 hover:scale-110"
+              className="text-black dark:text-white"
             />
           </button>
-          <a href="#" className="transition-transform hover:scale-105">
+          <a
+            href="#"
+            className="border-2 border-black dark:border-white bg-white px-2 py-1
+                       shadow-neo-sm transition-all duration-150
+                       hover:-translate-y-0.5 hover:shadow-neo
+                       active:translate-y-0 active:shadow-none"
+          >
             <img className="w-24 md:w-28 lg:w-32" src={image.logo} alt="logo" />
           </a>
         </div>
@@ -115,21 +133,24 @@ export default function Header() {
           transition={{ delay: 0.3, duration: 0.5 }}
           className="hidden md:block"
         >
-          <div className="bg-white/70 dark:bg-slate-800/70 backdrop-blur-md rounded-full px-6 py-2 shadow-lg">
-            <ul className="flex items-center gap-6 lg:gap-8">
+          <div className="flex items-center gap-2 lg:gap-3">
+            <ul className="flex items-center gap-2 lg:gap-3">
               {["Home", "About Me", "Projects", "Journey", "Contact"].map(
-                (item) => (
+                (item, index) => (
                   <li key={item}>
                     <a
                       href={`#${item.toLowerCase().replace(" ", "")}`}
                       onClick={(e) =>
                         handleNavClick(e, item.toLowerCase().replace(" ", ""))
                       }
-                      className="relative text-gray-700 dark:text-gray-200 hover:text-sky-500 dark:hover:text-sky-400 
-                                            text-sm lg:text-base font-medium transition-colors duration-300 py-2
-                                            after:absolute after:left-0 after:bottom-0 after:h-[2px] after:w-0 
-                                            after:bg-sky-500 dark:after:bg-sky-400 after:transition-all after:duration-300
-                                            hover:after:w-full"
+                      className={`${navColors[index % navColors.length]}
+                                  border-2 border-black dark:border-white
+                                  px-4 py-1.5 text-sm lg:text-base font-bold font-mono
+                                  shadow-neo-sm
+                                  transition-all duration-150 cursor-pointer
+                                  hover:-translate-y-1 hover:shadow-neo
+                                  active:translate-y-0 active:shadow-none
+                                  inline-block`}
                     >
                       {item}
                     </a>
@@ -146,28 +167,30 @@ export default function Header() {
           animate={{ x: isOpen ? '0%' : '-100%' }}
           transition={{ duration: 0.3 }}
           className={`fixed md:hidden top-0 left-0 h-screen w-3/4 max-w-sm
-                    bg-white/90 dark:bg-slate-900/90 backdrop-blur-md shadow-2xl
-                    transform transition-transform duration-300 ease-in-out
+                    bg-[#FFDE4D] dark:bg-slate-900
+                    border-r-4 border-black dark:border-white
+                    shadow-neo-xl
+                    transform transition-transform duration-100 ease-in-out
                     pt-24 px-6 z-50`}
         >
           {/* Tombol Close */}
           <button
             onClick={toogleNavbar}
             className="absolute top-6 right-6 
-                            transition-all duration-300
-                            bg-white/70 dark:bg-slate-800/70 backdrop-blur-md
-                            hover:bg-gray-100 dark:hover:bg-slate-700 
-                            p-2.5 rounded-full shadow-lg
-                            hover:scale-110 active:scale-95"
+                            border-2 border-black dark:border-white
+                            bg-white dark:bg-slate-800
+                            p-2.5 shadow-neo-sm
+                            transition-all duration-150
+                            hover:-translate-x-0.5 hover:-translate-y-0.5 hover:shadow-neo
+                            active:translate-x-0 active:translate-y-0 active:shadow-none"
           >
             <X
               size={24}
-              className="text-gray-700 dark:text-gray-200
-                                transition-transform duration-300 rotate-90 hover:rotate-180"
+              className="text-black dark:text-white"
             />
           </button>
 
-          <ul className="flex flex-col gap-6">
+          <ul className="flex flex-col gap-4">
             {["Home", "About Me", "Projects", "Journey", "Contact"].map(
               (item, index) => (
                 <li
@@ -186,10 +209,14 @@ export default function Header() {
                     onClick={(e) =>
                       handleNavClick(e, item.toLowerCase().replace(" ", ""))
                     }
-                    className="relative text-gray-700 dark:text-gray-200 
-                                        hover:text-sky-500 dark:hover:text-sky-400
-                                        text-lg font-medium transition-colors duration-300
-                                        flex items-center gap-2 py-2"
+                    className={`${navColors[index % navColors.length]}
+                                border-2 border-black dark:border-white
+                                px-4 py-2 text-lg font-bold font-mono
+                                shadow-neo-sm
+                                transition-all duration-150
+                                hover:-translate-y-0.5 hover:shadow-neo
+                                active:translate-y-0 active:shadow-none
+                                block`}
                   >
                     {item}
                   </a>
@@ -198,6 +225,14 @@ export default function Header() {
             )}
           </ul>
         </motion.nav>
+
+        {/* Overlay ketika mobile nav terbuka */}
+        {isOpen && (
+          <div
+            onClick={toogleNavbar}
+            className="fixed inset-0 bg-black/40 z-40 md:hidden"
+          />
+        )}
 
         {/* Dark Mode Toggle */}
         <div className="relative z-50">
@@ -208,10 +243,16 @@ export default function Header() {
             onChange={handleDarkMode}
           />
           <label
-            className="toggle relative bg-white/70 dark:bg-slate-800/70 backdrop-blur-md w-12 h-12 rounded-full 
-                            grid place-items-center cursor-pointer shadow-lg hover:shadow-xl 
-                            transition-all duration-300 hover:scale-105"
+            className="toggle relative w-12 h-12
+                            border-2 border-black dark:border-white
+                            bg-white dark:bg-slate-800
+                            grid place-items-center cursor-pointer
+                            shadow-neo-sm
+                            transition-all duration-150
+                            hover:-translate-y-0.5 hover:shadow-neo
+                            active:translate-y-0 active:shadow-none"
             htmlFor="switch"
+            style={{ borderRadius: 0 }}
           >
             <div className="icon icon--moon absolute transition-transform duration-500 delay-200 scale-0">
               <svg

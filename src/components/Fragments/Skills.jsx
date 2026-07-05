@@ -18,41 +18,69 @@ export default function Skills() {
         })
     };
 
+    // Neobrutalism alternating bg colors for skill tiles
+    const skillBgColors = [
+        "bg-[#FF6B6B]",          // Coral
+        "bg-[#FFDE4D]",          // Yellow
+        "bg-[#22C55E]",          // Green
+        "bg-[#A855F7] text-white", // Purple
+        "bg-white",              // White
+        "bg-[#FF6B6B]",          // Coral
+        "bg-[#FFDE4D]",          // Yellow
+        "bg-[#22C55E]",          // Green
+    ];
+
+    const skills = [
+        { skills: image.htmllogo, skillName: "HTML" },
+        { skills: image.csslogo, skillName: "CSS" },
+        { skills: image.jslogo, skillName: "JavaScript" },
+        { skills: image.tailwindlogo, skillName: "Tailwind" },
+        { skills: image.bootstraplogo, skillName: "Bootstrap" },
+        { skills: image.reactlogo, skillName: "React" },
+        { skills: image.vuelogo, skillName: "Vue.js" },
+        { skills: image.laravellogo, skillName: "Laravel" },
+    ];
+
     return (
-        <motion.section 
-            className="2xl:px-72 xl:px-48 px-5 bg-slate-800/90"
+        <motion.section
+            className="2xl:px-72 xl:px-48 px-5
+                       bg-white dark:bg-slate-900
+                       border-t-4 border-black dark:border-white"
             initial={{ opacity: 0 }}
             whileInView={{ opacity: 1 }}
             viewport={{ once: true }}
             transition={{ duration: 0.5 }}
         >
-            <TittleContent variant={"text-sky-200"} tittletext={"📚Skills"} />
-            <motion.p 
-                className="text-white text-center text-2xl"
+            <TittleContent variant={"text-black dark:text-white"} tittletext={"📚Skills"} />
+
+            {/* Description block */}
+            <motion.div
+                className="border-4 border-black dark:border-white bg-[#A855F7]
+                           dark:bg-[#A855F7]
+                           shadow-[4px_4px_0px_0px_rgba(255,255,255,1)]
+                           dark:shadow-[4px_4px_0px_0px_rgba(0,0,0,1)]
+                           px-6 py-4 max-w-2xl"
                 initial={{ y: 30, opacity: 0 }}
                 whileInView={{ y: 0, opacity: 1 }}
                 viewport={{ once: true }}
                 transition={{ duration: 0.6, ease: "easeOut" }}
             >
-                As a Frontend Web Developer I have several technologies and tools to create engaging and responsive experiences
-            </motion.p>
-            <motion.div 
-                className="container mx-auto w-full grid grid-cols-2 lg:grid-cols-4 gap-5 lg:gap-20 py-16 lg:py-32"
+                <p className="text-white text-lg font-bold font-mono leading-relaxed">
+                    As a Web Developer I have several technologies and tools to create engaging and responsive experiences
+                </p>
+            </motion.div>
+
+            {/* Skills grid — compact badge/tile layout */}
+            <motion.div
+                className="container mx-auto w-full
+                           grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-4 lg:gap-6
+                           py-16 lg:py-24"
                 initial={{ opacity: 0 }}
                 whileInView={{ opacity: 1 }}
                 viewport={{ once: true }}
                 transition={{ duration: 0.5, delay: 0.3 }}
             >
-                {[
-                    { skills: image.htmllogo, variantborder: "ring-orange-300 shadow-orange-500/80 animate-border-orange" },
-                    { skills: image.csslogo, variantborder: "ring-blue-300 shadow-lg shadow-blue-500/80 animate-border-blue" },
-                    { skills: image.jslogo, variantborder: "ring-yellow-300 shadow-lg shadow-yellow-500/80 animate-border-yellow" },
-                    { skills: image.tailwindlogo, variantborder: "ring-blue-300 shadow-lg shadow-blue-500/80 animate-border-blue" },
-                    { skills: image.bootstraplogo, variantborder: "ring-purple-300 shadow-lg shadow-purple-500/80 animate-border-purple" },
-                    { skills: image.reactlogo, variantborder: "ring-blue-300 shadow-lg shadow-blue-500/80 animate-border-blue" },
-                    { skills: image.vuelogo, variantborder: "ring-green-300 shadow-lg shadow-green-500/80 animate-border-green" },
-                    { skills: image.laravellogo, variantborder: "ring-orange-300 shadow-orange-500/80 animate-border-orange" }
-                ].map((item, i) => (
+                {skills.map((item, i) => (
                     <motion.div
                         key={i}
                         custom={i}
@@ -61,7 +89,11 @@ export default function Skills() {
                         viewport={{ once: true }}
                         variants={cardVariants}
                     >
-                        <CardSkills skills={item.skills} variantborder={item.variantborder} />
+                        <CardSkills
+                            skills={item.skills}
+                            skillName={item.skillName}
+                            bgColor={skillBgColors[i % skillBgColors.length]}
+                        />
                     </motion.div>
                 ))}
             </motion.div>
