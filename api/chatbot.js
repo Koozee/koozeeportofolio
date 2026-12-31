@@ -31,7 +31,7 @@ export default async function handler(req, res) {
 async function getGroqChatCompletion(messages) {
   try {
     const chatCompletion = await groq.chat.completions.create({
-      model: "meta-llama/llama-prompt-guard-2-22m",
+      model: "openai/gpt-oss-20b",
       messages: [
         {
           role: "system",
