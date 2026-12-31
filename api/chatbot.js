@@ -31,7 +31,7 @@ export default async function handler(req, res) {
 async function getGroqChatCompletion(messages) {
   try {
     const chatCompletion = await groq.chat.completions.create({
-      model: "whisper-large-v3-turbo",
+      model: "meta-llama/llama-prompt-guard-2-86m",
       messages: [
         {
           role: "system",
